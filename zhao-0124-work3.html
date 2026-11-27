@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>轻音乐阅读夜 · Soft Music Reading</title>
+
+    <!-- 样式区：全部样式都写在 head 的 style 里（内部样式表） -->
+    <style>
+        /* 页面整体：柔和的樱花粉渐变背景，让卡片居中显示 */
+        body {
+            font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+            background: linear-gradient(135deg, #fff5f8, #ffe9f0);
+            color: #4a3940;
+            text-align: center;
+            padding: 36px 16px;
+        }
+
+        /* 作业指定的 .page 样式：除 background-color 外其余不可修改 */
+        .page {
+            display: inline-block;
+            background-color: #FFE6EE;
+            box-shadow: 0 0 30px rgba(80, 58, 35, 0.25);
+            text-align: left;
+            max-width: 720px;
+        }
+
+        /* 并集选择器：统一所有标题的字色与字间距 */
+        h1, h2, h3, h4, h5, h6 {
+            color: #8c3a56;
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+
+        h1 {
+            font-size: 26px;
+            text-align: center;
+            padding: 26px 24px 6px 24px;
+        }
+
+        h2 {
+            font-size: 19px;
+            padding: 10px 24px 4px 24px;
+        }
+
+        h3 {
+            font-size: 17px;
+            padding: 4px 24px 10px 24px;
+        }
+
+        /* 类选择器：居中对齐与右对齐 */
+        .center {
+            text-align: center;
+        }
+
+        .right {
+            text-align: right;
+        }
+
+        /* ID 选择器：只对 p 且 id 为 intro 的段落生效（重要提示会放大加粗） */
+        /* 说明：p#intro 只匹配 <p id="intro">，不会影响 <h2 id="intro"> */
+        p#intro {
+            font-size: 120%;
+            font-weight: bold;
+            color: #c2185b;
+            background-color: #fff2f6;
+            padding: 12px 16px;
+            margin: 6px 24px 18px 24px;
+            line-height: 1.9;
+        }
+
+        /* 活动介绍正文：靠行高与字间距让阅读更松弛（不额外加边框） */
+        .intro-text {
+            line-height: 2.0;
+            letter-spacing: 0.5px;
+            color: #63464f;
+            padding: 0 24px;
+            margin-bottom: 12px;
+        }
+
+        /* 表格区域标题 */
+        .section-title {
+            text-align: center;
+            color: #a3325a;
+        }
+
+        /* 表格基础样式：用背景色与行高分层，不使用边框 */
+        table {
+            width: 100%;
+            background-color: #fff8fb;
+            font-size: 92%;
+        }
+
+        th {
+            background-color: #ffd3e1;
+            color: #7a2f49;
+            font-weight: bold;
+            text-align: left;
+            line-height: 2.4;
+            padding: 0 12px;
+        }
+
+        td {
+            line-height: 2.2;
+            padding: 0 12px;
+            color: #5c444d;
+        }
+
+        /* 斑马纹行效果，让表格更容易读 */
+        table tr:nth-child(even) {
+            background-color: #fff1f6;
+        }
+
+        /* 鼠标移入整行高亮 */
+        table tr:hover {
+            background-color: #ffe0ec;
+        }
+
+        /* 后代选择器：div 里的 table 里的 a
+           只有表格内的姓名链接会被加粗放大，页面其他链接不受影响 */
+        div table a {
+            font-weight: bold;
+            font-size: 105%;
+            color: #a3325a;
+            text-decoration: none;
+        }
+
+        /* 全局链接伪类：链接、已访问、悬停、按住 */
+        a:link {
+            color: #b03a5e;
+            text-decoration: none;
+        }
+
+        a:visited {
+            color: #8a6d7a;
+            text-decoration: none;
+        }
+
+        a:hover {
+            color: #e0568a;
+            text-decoration: underline;
+        }
+
+        a:active {
+            color: #7a4a9f;
+            text-decoration: underline;
+        }
+
+        /* 带类名的链接：两个链接不同配色 */
+        a.red, a.blue {
+            font-weight: bold;
+        }
+
+        a.red:link {
+            color: #d6335f;
+        }
+
+        a.red:active {
+            color: #8a2be2;
+        }
+
+        a.blue:link {
+            color: #3b6ea5;
+        }
+
+        a.blue:active {
+            color: #6a3fa0;
+        }
+
+        /* 伪元素：每个段落首字母放大并变色，做出“翻书”的轻盈感 */
+        p::first-letter {
+            font-size: 175%;
+            color: #d6335f;
+            font-weight: bold;
+        }
+
+        /* div 的第一行加粗变色（公告区第一行会格外醒目） */
+        div::first-line {
+            color: #a3325a;
+            font-weight: 600;
+        }
+
+        /* 底部公告区文字略小 */
+        .notice {
+            font-size: 90%;
+            line-height: 1.9;
+            color: #6b5058;
+            padding: 6px 24px 10px 24px;
+        }
+
+        /* 分隔线：用渐变模拟一条“很轻”的横线（不使用 border） */
+        .divider {
+            height: 1px;
+            margin: 0 24px;
+            background: linear-gradient(to right, rgba(140, 58, 86, 0), rgba(140, 58, 86, 0.45), rgba(140, 58, 86, 0));
+        }
+
+        /* 链接区的小段落居中 */
+        .links {
+            text-align: center;
+            padding: 6px 24px 14px 24px;
+            line-height: 2.4;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- 整页内容都放在 .page 卡片里 -->
+<div class="page">
+
+    <!-- ① 顶部标题区 -->
+    <h1>轻音乐阅读夜 · Soft Music Reading</h1>
+    <div class="divider"></div><br>
+
+    <!-- ② 活动介绍区 -->
+    <div>
+        <h2 id="intro" class="center">今晚七点，把书翻到有风的那一页</h2>
+
+        <p class="intro-text">
+            今晚七点，图书馆三层的落地窗边会亮起一排小小的暖灯。我们把唱片机搬到书架旁，
+            让它放一些很轻的钢琴与萨克斯，音量刚好盖过翻书的声音。欢迎你带一本读到一半的书来，
+            坐在任何一把椅子上，不必说话，也不必读完。
+        </p>
+
+        <p class="intro-text">
+            这里没有流程，也没有必须完成的书单。你可以只坐十分钟，也可以待到闭馆。
+            如果愿意，就在留言卡上写一句话——关于今天读到的某一段，或者只是今天的天气。
+            下周，我们会把它夹进同一本书里，留给下一个翻开它的人。
+        </p>
+
+        <p id="intro">
+            温馨提醒：本场活动限 24 个席位，请提前十分钟到场签到；
+            场地内请把手机调至静音，轻声交谈，让音乐和文字都能被听见。
+        </p>
+    </div>
+
+    <br><div class="divider"></div><br>
+
+    <!-- ③ 活动报名信息表格区（含表头与 4 行数据） -->
+    <div>
+        <h3 class="section-title">今晚的阅读席位</h3>
+
+        <table>
+            <tr>
+                <th>编号</th>
+                <th>姓名</th>
+                <th>在读的书</th>
+                <th>阅读状态</th>
+            </tr>
+            <tr>
+                <td>01</td>
+                <td><a href="#intro">沈知遥</a></td>
+                <td>《夜航西飞》</td>
+                <td>专注中</td>
+            </tr>
+            <tr>
+                <td>02</td>
+                <td><a href="#intro">陈屿</a></td>
+                <td>《人间草木》</td>
+                <td>松弛中</td>
+            </tr>
+            <tr>
+                <td>03</td>
+                <td><a href="#intro">许南枝</a></td>
+                <td>《海边的卡夫卡》</td>
+                <td>聆听中</td>
+            </tr>
+            <tr>
+                <td>04</td>
+                <td><a href="#intro">周予安</a></td>
+                <td>《瓦尔登湖》</td>
+                <td>专注中</td>
+            </tr>
+        </table>
+    </div>
+
+    <br><div class="divider"></div><br>
+
+    <!-- ④ 页面链接区：两条带类名的链接 -->
+    <div class="links">
+        <a class="red" href="萨克斯社/zhao-0124-work2.html#show">查看往期活动照片</a><br>
+        <a class="blue" href="萨克斯社/zhao-0124-work2.html#signup">在线咨询活动详情</a>
+    </div>
+
+    <br><div class="divider"></div><br>
+
+    <!-- ⑤ 底部公告区：三段公告，段内用 br 换行 -->
+    <div class="notice">
+        活动地址：图书馆三层西侧阅览区，出电梯后沿木质书架一直走到尽头，靠窗的位置就是。<br>
+        活动时间：每周五 19:00 - 21:30，节假日以门口公告为准，入馆请携带校园卡。<br>
+        温馨提示：场地备有毛毯与台灯，需要借用请在前台登记；离场时把书放回原处，把椅子轻轻推回去。
+    </div>
+
+    <br>
+
+</div>
+
+</body>
+</html>
